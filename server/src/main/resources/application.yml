@@ -1,0 +1,50 @@
+spring:
+  application.name: enterprise-knowledge
+  config.import: optional:file:../.env[.properties],optional:file:.env[.properties]
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/${MYSQL_DATABASE:enterprise_knowledge}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:123456}
+  data.redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:123456}
+    database: 1
+  servlet.multipart.max-file-size: 500MB
+  servlet.multipart.max-request-size: 500MB
+  sql.init.mode: always
+  ai:
+    ollama:
+      base-url: ${OLLAMA_URL:http://localhost:11434}
+      chat.model: gemma3:4b
+      embedding.model: qwen3-embedding:4b
+    vectorstore.milvus:
+      host: ${MILVUS_HOST:localhost}
+      port: ${MILVUS_PORT:19530}
+      collection-name: knowledge_chunks
+      embedding-dimension: 2560
+      initialize-schema: true
+      metric-type: COSINE
+mybatis-plus:
+  configuration.map-underscore-to-camel-case: true
+server.servlet.context-path: /
+management.endpoints.web.exposure.include: health,info
+app:
+  jwt.secret: ${JWT_SECRET:a7f3b2e91d4c8056f7a2e3b9d1c4f608}
+  jwt.expiration-seconds: 7200
+  minio.endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  minio.access-key: ${MINIO_ACCESS_KEY:${MINIO_ROOT_USER:minioadmin}}
+  minio.secret-key: ${MINIO_SECRET_KEY:${MINIO_ROOT_PASSWORD:minioadmin}}
+  minio.bucket: knowledge-files
+  initial-admin.username: ${INITIAL_ADMIN_USERNAME:admin}
+  initial-admin.password: ${INITIAL_ADMIN_PASSWORD:Admin@123}
+  deepseek:
+    base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+    api-key: ${DEEPSEEK_API_KEY:123456}
+    model: ${DEEPSEEK_MODEL:deepseek-chat}
+  rag:
+    similarity-threshold: ${RAG_SIMILARITY_THRESHOLD:0.1}
+    top-k: ${RAG_TOP_K:10}
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: DEBUG

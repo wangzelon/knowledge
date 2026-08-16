@@ -1,0 +1,2 @@
+import{createRouter,createWebHistory}from'vue-router';import Login from'./views/Login.vue';import Chat from'./views/Chat.vue';import Profile from'./views/Profile.vue';const r=createRouter({history:createWebHistory(),routes:[{path:'/login',component:Login},{path:'/',component:Chat,meta:{auth:true}},{path:'/profile',component:Profile,meta:{auth:true}}]});r.beforeEach(to=>to.meta.auth&&!localStorage.getItem('accessToken')?'/login':true);export default r
+

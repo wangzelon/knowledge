@@ -1,0 +1,7 @@
+{
+  "name": "knowledge-client",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {"dev":"npm run dev -w @knowledge/admin & npm run dev -w @knowledge/portal","build":"npm run build -w @knowledge/admin && npm run build -w @knowledge/portal"}
+}
+

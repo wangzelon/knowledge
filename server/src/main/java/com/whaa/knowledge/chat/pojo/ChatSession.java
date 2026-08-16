@@ -1,0 +1,2 @@
+package com.whaa.knowledge.chat.pojo;
+import com.baomidou.mybatisplus.annotation.*; @TableName("chat_session") public class ChatSession { @TableId(type=IdType.AUTO) private Long id; private Long userId; private String title; public Long getId(){return id;} public void setId(Long x){id=x;} public Long getUserId(){return userId;} public void setUserId(Long x){userId=x;} public String getTitle(){return title;} public void setTitle(String x){title=x;} }

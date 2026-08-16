@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
+:root { --el-color-primary:#1769e0; --el-color-primary-light-3:#5796ed; --el-color-primary-light-5:#8bb8f3; --el-border-radius-base:10px; }
+* { box-sizing:border-box; }
+body { margin:0; min-width:1100px; color:#172033; font-family:Inter,"Noto Sans SC",Arial,sans-serif; background:#f5f8fc; }
+.el-button { font-weight:600; border-radius:8px; }
+.el-card { border:1px solid #e9eef6; border-radius:14px; box-shadow:0 5px 20px rgba(35,74,130,.05); }
+.el-table { --el-table-header-bg-color:#f7faff; --el-table-border-color:#edf1f7; border-radius:10px; overflow:hidden; }
+.el-table th.el-table__cell { color:#68758a; font-size:13px; font-weight:600; }
+.el-table .el-table__cell { padding:14px 0; }
+.el-input__wrapper,.el-textarea__inner { box-shadow:0 0 0 1px #dde5f0 inset; border-radius:9px; }
+.page-title { margin:0; font-size:24px; letter-spacing:-.5px; }
+.page-subtitle { margin:7px 0 24px; color:#7a879b; font-size:14px; }
+.content-card { padding:6px; }

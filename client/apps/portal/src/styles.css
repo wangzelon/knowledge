@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
+:root { --el-color-primary:#1769e0; --el-color-primary-light-3:#5796ed; --el-color-primary-light-5:#8bb8f3; --el-border-radius-base:10px; }
+* { box-sizing:border-box; }
+body { margin:0; min-width:960px; color:#162033; font-family:Inter,"Noto Sans SC",Arial,sans-serif; background:#f5f8fd; }
+.el-button { border-radius:9px; font-weight:600; }
+.el-input__wrapper,.el-textarea__inner { box-shadow:0 0 0 1px #dce6f5 inset; border-radius:10px; }
+.el-card { border:1px solid #e8eff9; border-radius:16px; box-shadow:0 8px 26px rgba(24,70,135,.06); }
